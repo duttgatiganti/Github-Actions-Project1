@@ -99,6 +99,16 @@ jobs:
         name: trivy-scanning-report
         path: trivy.json
         if-no-files-found: warn
+    - name: Install Trivy
+      uses: aquasecurity/setup-trivy@v0.2.0
+      with:
+        version: v0.69.3
+        cache: true
+
+    - name: Verify Trivy installation
+      run: |
+        which trivy
+        trivy --version
     - name: trivy Fail build on High/Criticial Vulnerabilities step
       uses: aquasecurity/trivy-action@v0.36.0
       with:
