@@ -138,6 +138,7 @@ jobs:
       if: ${{ false }}
       run: gitleaks detect source . -r gl.json -f json .
     - name: Scan current project
+      if: ${{ false }}
       uses: anchore/scan-action@v7
       with:
         path: "."
@@ -146,12 +147,18 @@ jobs:
         output-format: table
         output-file: anchore-file-scan
     - name: Upload anchore report
-      if: ${{ true }}
+      if: ${{ false }}
       uses: actions/upload-artifact@v4
       with:
         name: anchore-file-scan
         path: anchore-file-scan
         if-no-files-found: warn
+
+    - name: OWASP Build & scan step
+      id: scan
+      run: |
+          mvn --no-transfer-progress clean package -DskipTests -DnvdApiKey=${{secrets.nvdApiKey}} -DskipITs -Dmax.cvss.score=8 \
+            org.owasp:dependency-check-maven:check -l ${{github.workspace}}/mvn-output.txt 
   Job3-docker:
     runs-on: ubuntu-latest
     needs: Reusing-maven
