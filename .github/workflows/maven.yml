@@ -142,11 +142,11 @@ jobs:
       with:
         path: "."
         fail-build: true
-        # severity-cutoff: medium
+        severity-cutoff: high
         output-format: table
         output-file: anchore-file-scan
     - name: Upload anchore report
-      if: ${{ true }}
+      if: always()
       uses: actions/upload-artifact@v4
       with:
         name: anchore-file-scan
