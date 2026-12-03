@@ -81,7 +81,7 @@ jobs:
         path: app
 
     - name: install trivy
-      if: ${{ true }}
+      if: ${{ false }}
       run: |
         sudo apt-get install wget gnupg
         wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
@@ -107,7 +107,7 @@ jobs:
         cache: true
 
     - name: Verify Trivy installation
-      if: ${{ true }}
+      if: ${{ false }}
       run: |
         which trivy
         trivy --version
@@ -123,7 +123,7 @@ jobs:
           ignore-unfixed: true
           exit-code: 0
           # On a subsequent call to the action we know trivy is already installed so can skip this
-          skip-setup-trivy: true    
+          skip-setup-trivy: false    
     - name: trivy Upload Vulnerability Scan Results step
       if: ${{ true }}
       uses: actions/upload-artifact@v4
