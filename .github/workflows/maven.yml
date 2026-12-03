@@ -167,6 +167,10 @@ jobs:
         name: owasp-output
         path: target/dependency-check-report.html
         if-no-files-found: warn
+    - name: Run Snyk to check for vulnerabilities
+      uses: snyk/actions/node@master
+      env:
+        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
   Job3-docker:
     runs-on: ubuntu-latest
     needs: Reusing-maven
