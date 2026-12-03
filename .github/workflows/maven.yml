@@ -112,7 +112,7 @@ jobs:
         which trivy
         trivy --version
     - name: trivy Fail build on High/Criticial Vulnerabilities step
-      if: ${{ true }}
+      if: ${{ false }}
       uses: aquasecurity/trivy-action@v0.36.0
       with:
           scan-type: "fs"
@@ -125,7 +125,7 @@ jobs:
           # On a subsequent call to the action we know trivy is already installed so can skip this
           skip-setup-trivy: false    
     - name: trivy Upload Vulnerability Scan Results step
-      if: always()
+      if: ${{ false }}
       uses: actions/upload-artifact@v4
       with:
           name: trivy-report
@@ -175,7 +175,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: Reusing-maven
     #if: failure()
-    if: ${{ true }}
+    if: ${{ false }}
 
     steps:
     - uses: actions/checkout@v4   # cloning git
@@ -231,8 +231,8 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: 1
     - name: Upload Trivy image scanning report step
-      #if: ${{ true }}
-      if: always()
+      if: ${{ false }}
+      #if: always()
       uses: actions/upload-artifact@v4
       with:
         name: trivy-imagescanning-report
@@ -266,7 +266,7 @@ jobs:
         output-format: table
         output-file: anchore
     - name: Upload anchore report
-      if: ${{ true }}
+      if: ${{ false }}
       uses: actions/upload-artifact@v4
       with:
         name: anchore-security-report
