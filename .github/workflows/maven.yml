@@ -81,7 +81,7 @@ jobs:
         path: app
 
     - name: install trivy
-      if: ${{ false }}
+      if: ${{ true }}
       run: |
         sudo apt-get install wget gnupg
         wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
@@ -107,12 +107,12 @@ jobs:
         cache: true
 
     - name: Verify Trivy installation
-      if: ${{ false }}
+      if: ${{ true }}
       run: |
         which trivy
         trivy --version
     - name: trivy Fail build on High/Criticial Vulnerabilities step
-      if: ${{ false }}
+      if: ${{ true }}
       uses: aquasecurity/trivy-action@v0.36.0
       with:
           scan-type: "fs"
@@ -125,7 +125,7 @@ jobs:
           # On a subsequent call to the action we know trivy is already installed so can skip this
           skip-setup-trivy: true    
     - name: trivy Upload Vulnerability Scan Results step
-      if: ${{ false }}
+      if: ${{ true }}
       uses: actions/upload-artifact@v4
       with:
           name: trivy-report
@@ -155,12 +155,13 @@ jobs:
         if-no-files-found: warn
 
     - name: OWASP Build & scan step
+      if: ${{ false }}
       id: scan
       run: |
           mvn --no-transfer-progress clean package -DskipTests -DnvdApiKey=${{secrets.nvdApiKey}} -DskipITs -Dmax.cvss.score=8 \
             org.owasp:dependency-check-maven:check -l ${{github.workspace}}/mvn-output.txt 
     - name: Upload owasp report
-      if: ${{ true }}
+      if: ${{ false }}
       uses: actions/upload-artifact@v4
       with:
         name: owasp-output
