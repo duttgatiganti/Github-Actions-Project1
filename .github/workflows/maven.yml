@@ -168,9 +168,17 @@ jobs:
         path: target/dependency-check-report.html
         if-no-files-found: warn
     - name: Run Snyk to check for vulnerabilities
+      if: ${{ false }}
       uses: snyk/actions/node@master
       env:
         SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+    - name: Scan with Snyk API & Web
+      id: snyk-scan
+      uses: Probely/probely-github-action@main
+      with:
+        api-key: ${{ secrets.SNYK_TOKEN }}
+        #target-id: "<TARGET_ID>"
+        #region: "eu"
   Job3-docker:
     runs-on: ubuntu-latest
     needs: Reusing-maven
