@@ -55,12 +55,15 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
       - name: SonarQube Quality Gate check
         id: sonarqube-quality-gate-check
-        uses: sonarsource/sonarqube-quality-gate-action@b2
+        uses: sonarsource/sonarqube-quality-gate-action@master
         with:
           pollingTimeoutSec: 600
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
          # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }} #OPTIONAL
+      - name: Display Quality Gate Status
+        run: |
+          echo "Quality Gate: ${{ steps.sonarqube-quality-gate-check.outputs.quality-gate-status }}"
   Job1-compile:
 
     runs-on: ubuntu-latest # self #ubuntu-latest
