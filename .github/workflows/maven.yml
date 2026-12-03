@@ -36,7 +36,7 @@ jobs:
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
       - name: SonarQube Quality Gate check
         if: ${{ false }}
-        id: sonarqube-quality-gate-check
+        id: sonarqube-quality-gate-check2
         uses: sonarsource/sonarqube-quality-gate-action@master
         with:
           pollingTimeoutSec: 600
@@ -53,6 +53,14 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
+      - name: SonarQube Quality Gate check
+        id: sonarqube-quality-gate-check
+        uses: sonarsource/sonarqube-quality-gate-action@master
+        with:
+          pollingTimeoutSec: 600
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN2 }}
+         # SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }} #OPTIONAL
   Job1-compile:
 
     runs-on: ubuntu-latest # self #ubuntu-latest
