@@ -180,13 +180,13 @@ jobs:
         if-no-files-found: warn
 
     - name: OWASP Build & scan step
-      if: ${{ false }}
+      if: ${{ true }}
       id: scan
       run: |
-          mvn --no-transfer-progress clean package -DskipTests -DnvdApiKey=${{secrets.nvdApiKey}} -DskipITs -Dmax.cvss.score=8 \
+          mvn --no-transfer-progress clean package -DskipTests -DnvdApiKey=${{secrets.nvdApiKey}} -DskipITs -Dmax.cvss.score=3 \
             org.owasp:dependency-check-maven:check -l ${{github.workspace}}/mvn-output.txt 
     - name: Upload owasp report
-      if: ${{ false }}
+      if: ${{ true }}
       uses: actions/upload-artifact@v4
       with:
         name: owasp-output
